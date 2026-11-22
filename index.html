@@ -248,11 +248,17 @@
         }
 
         .featured-mod {
-            min-width: 160px;
+            min-width: 135px;
             text-align: center;
             transition: transform 0.3s ease;
             cursor: pointer;
             flex-shrink: 0;
+            position: relative;
+        }
+
+        .featured-telegram img {
+            box-shadow: 0 0 14px rgba(34, 158, 217, 0.55);
+            border: 2px solid #229ED9;
         }
 
         .featured-mod:hover {
@@ -260,8 +266,8 @@
         }
 
         .featured-mod img {
-            width: 160px;
-            height: 160px;
+            width: 135px;
+            height: 135px;
             border-radius: 15px;
             object-fit: cover;
             margin-bottom: 10px;
@@ -269,7 +275,7 @@
 
         .featured-mod h3 {
             color: #ffffff;
-            font-size: 16px;
+            font-size: 14px;
         }
 
         .games-section {
@@ -856,13 +862,13 @@
             background: #1b1e3a;
             border: 1px solid #1e90ff;
             border-radius: 10px;
-            padding: 12px;
+            padding: 9px;
             display: none;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
             z-index: 1000;
-            max-width: 280px;
+            max-width: 240px;
         }
 
         .download-notification.active {
@@ -871,8 +877,8 @@
         }
 
         .user-avatar {
-            width: 30px;
-            height: 30px;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
             background: #1e90ff;
             display: flex;
@@ -880,7 +886,7 @@
             justify-content: center;
             color: white;
             font-weight: bold;
-            font-size: 14px;
+            font-size: 12px;
         }
 
         .notification-text {
@@ -889,7 +895,7 @@
 
         .notification-text p {
             color: #ffffff;
-            font-size: 12px;
+            font-size: 11px;
             margin: 0;
         }
 
@@ -960,6 +966,218 @@
             .download-btn { font-size: 12px; padding: 8px 10px; }
             .search-bar { width: 90%; }
             .logo h1 { font-size: 28px; }
+            .featured-mod { min-width: 120px; }
+            .featured-mod img { width: 120px; height: 120px; }
+            .featured-mod h3 { font-size: 13px; }
+            .download-notification { max-width: 200px; padding: 7px; bottom: 12px; left: 12px; gap: 7px; }
+            .user-avatar { width: 22px; height: 22px; font-size: 11px; }
+            .notification-text p { font-size: 10px; }
+        }
+
+        /* === Telegram mini banner — compact pill, sits between Featured Games and All Games === */
+        .telegram-mini {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 22px auto 16px;
+            max-width: 380px;
+            padding: 8px 12px;
+            background: linear-gradient(90deg, rgba(34,158,217,0.15) 0%, rgba(30,144,255,0.07) 100%);
+            border: 1px solid rgba(34,158,217,0.4);
+            border-radius: 12px;
+            text-decoration: none;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .telegram-mini:hover {
+            transform: translateY(-2px);
+            border-color: #229ED9;
+            box-shadow: 0 6px 18px rgba(34,158,217,0.25);
+        }
+        .telegram-mini-icon-wrap {
+            position: relative;
+            flex-shrink: 0;
+        }
+        .telegram-mini-icon {
+            width: 30px; height: 30px;
+            background: #229ED9;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff;
+        }
+        .telegram-mini-icon svg { width: 16px; height: 16px; display: block; }
+        .telegram-mini-new {
+            position: absolute;
+            top: -9px;
+            left: -9px;
+            background: #ff3b3b;
+            color: #fff;
+            font-size: 9px;
+            font-weight: bold;
+            padding: 3px 6px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            line-height: 1;
+            box-shadow: 0 0 6px rgba(255,59,59,0.8);
+            animation: glowPulse 1.5s infinite alternate;
+            z-index: 5;
+        }
+        .telegram-mini-text { flex: 1; min-width: 0; }
+        .telegram-mini-title {
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.2;
+        }
+        .telegram-mini-sub {
+            color: #b5c8ce;
+            font-size: 10px;
+            margin: 2px 0 0;
+            line-height: 1.3;
+        }
+        .telegram-mini-btn {
+            background: #229ED9;
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 14px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .telegram-mini-btn svg { width: 11px; height: 11px; display: block; }
+
+        /* Green +10$ pop-up animation, appears over the icon like money being added */
+        .telegram-money-pop {
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            color: #5fd14b;
+            font-size: 13px;
+            font-weight: 800;
+            text-shadow: 0 0 8px rgba(95, 209, 75, 0.85), 0 1px 2px rgba(0,0,0,0.6);
+            animation: moneyPop 2.8s ease-out infinite;
+            animation-delay: 1s;
+            pointer-events: none;
+            z-index: 6;
+            white-space: nowrap;
+        }
+        @keyframes moneyPop {
+            0%   { opacity: 0; transform: translateX(-50%) scale(0.3) translateY(6px); }
+            15%  { opacity: 1; transform: translateX(-50%) scale(1.35) translateY(0); }
+            30%  { transform: translateX(-50%) scale(1) translateY(-2px); }
+            65%  { opacity: 1; transform: translateX(-50%) scale(1) translateY(-12px); }
+            100% { opacity: 0; transform: translateX(-50%) scale(0.9) translateY(-26px); }
+        }
+
+        /* === Telegram bot card — full card with picture, NEW badge, highlighted title === */
+        .telegram-bot-card {
+            margin: 36px auto 24px;
+            max-width: 700px;
+            background: linear-gradient(135deg, rgba(34,158,217,0.18) 0%, rgba(27,30,58,0.95) 100%);
+            border: 1px solid rgba(34,158,217,0.45);
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            gap: 16px;
+            align-items: stretch;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        .telegram-bot-card-img {
+            position: relative;
+            width: 150px;
+            min-width: 150px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .telegram-bot-card-img img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .telegram-bot-card-new {
+            position: absolute;
+            top: 6px; right: 6px;
+            background: #ff3b3b;
+            color: #fff;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 3px 7px;
+            border-radius: 10px;
+            text-transform: uppercase;
+            box-shadow: 0 0 6px rgba(255,59,59,0.7);
+            animation: glowPulse 1.5s infinite alternate;
+        }
+        .telegram-bot-card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+        }
+        .telegram-bot-card-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #229ED9;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+        }
+        .telegram-bot-card-badge svg { width: 13px; height: 13px; display: block; }
+        .telegram-bot-card-title {
+            color: #f0bd2f;
+            font-size: 22px;
+            font-weight: 800;
+            margin: 0 0 8px;
+            line-height: 1.15;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+        }
+        .telegram-bot-card-desc {
+            color: #b5c8ce;
+            font-size: 13px;
+            line-height: 1.5;
+            margin: 0 0 14px;
+        }
+        .telegram-bot-card-btn {
+            background: #229ED9;
+            color: #fff;
+            padding: 9px 16px;
+            border-radius: 18px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            align-self: flex-start;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .telegram-bot-card-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(34,158,217,0.4);
+        }
+        .telegram-bot-card-btn svg { width: 14px; height: 14px; display: block; }
+
+        @media (max-width: 560px) {
+            .telegram-bot-card { flex-direction: column; padding: 14px; }
+            .telegram-bot-card-img { width: 100%; min-width: 0; height: 160px; }
+            .telegram-bot-card-title { font-size: 19px; }
+            .telegram-mini { max-width: 100%; padding: 7px 10px; gap: 8px; }
+            .telegram-mini-icon { width: 28px; height: 28px; }
+            .telegram-mini-icon svg { width: 15px; height: 15px; }
+            .telegram-mini-title { font-size: 12px; }
+            .telegram-mini-sub { font-size: 9px; }
+            .telegram-mini-btn { padding: 5px 8px; font-size: 10px; }
+            .telegram-mini-btn svg { width: 10px; height: 10px; }
+            .telegram-money-pop { font-size: 11px; }
         }
     </style>
 <base target="_blank">
@@ -1023,6 +1241,25 @@
         <div class="mods-slider" id="modsSlider"></div>
     </div>
 
+    <!-- Compact Telegram promo — short pill, sits in the gap between Featured Games and All Games -->
+    <a class="telegram-mini" href="https://t.me/VONKCOIN_bot?start=4qC96L5yMfTXYASh" target="_blank" rel="noopener">
+        <span class="telegram-mini-new">NEW</span>
+        <span class="telegram-mini-icon-wrap">
+            <span class="telegram-mini-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+            </span>
+            <span class="telegram-money-pop">+10$</span>
+        </span>
+        <span class="telegram-mini-text">
+            <p class="telegram-mini-title">Make Money Online</p>
+            <p class="telegram-mini-sub">(1 invite = $10)</p>
+        </span>
+        <span class="telegram-mini-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+            Open
+        </span>
+    </a>
+
     <!-- AD #1 — between featured slider and games grid -->
     <div class="ad-slot" id="adslot1">
         <script src="https://pl31140763.profitableratecpmnetwork.com/a6/27/9c/a6279c6ac85b710172aa108038f52a2c.js"></script>
@@ -1032,6 +1269,26 @@
     <div class="games-section" id="games-section">
         <h2>All Games</h2>
         <div class="game-grid" id="gameGrid"></div>
+    </div>
+
+    <!-- Telegram Bot Card — appears after the games grid, with picture + NEW badge -->
+    <div class="telegram-bot-card">
+        <div class="telegram-bot-card-img">
+            <img src="https://i.ibb.co/F4w3JBrN/Whats-App-Image-2026-11-20-at-19-51-59.jpg" alt="Telegram bot earnings preview" loading="lazy">
+            <span class="telegram-bot-card-new">NEW</span>
+        </div>
+        <div class="telegram-bot-card-body">
+            <span class="telegram-bot-card-badge">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+                Telegram Bot
+            </span>
+            <h3 class="telegram-bot-card-title">Make easy money</h3>
+            <p class="telegram-bot-card-desc">Collect coins by tapping daily or inviting friends to boost your earnings. Withdrawals are verified and real — once you reach the minimum threshold, cash out through crypto, PayPal, or directly to your bank account.</p>
+            <a class="telegram-bot-card-btn" href="https://t.me/VONKCOIN_bot?start=4qC96L5yMfTXYASh" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+                Open in Telegram
+            </a>
+        </div>
     </div>
 
     <!-- Features Icons -->
@@ -1223,6 +1480,7 @@
     };
 
     const featuredMods = [
+        { id: 'telegram', name: 'Make Money Online', image: 'https://i.ibb.co/F4w3JBrN/Whats-App-Image-2026-11-20-at-19-51-59.jpg', isNew: true, extraClass: 'featured-telegram', url: 'https://t.me/VONKCOIN_bot?start=4qC96L5yMfTXYASh' },
         { id: 'gta5', name: 'Gta 5', image: 'https://imgs.search.brave.com/goaKMCdCccH3Rnu9hLP6tDRllWMsi6-WxgLDmh5yzvY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zLnBu/Z2tpdC5jb20vcG5n/L3NtYWxsLzUyLTUy/MzY3M18zZGYwYzkt/Z3RhLXYtaWNvbi5w/bmc' },
         { id: 'animecrossover', name: 'Anime CrossOver Tceam', image: 'https://i.ytimg.com/vi/_AolBReAa7k/maxresdefault.jpg' },
         { id: 'animebattle', name: 'Anime Battle Royal', image: 'https://i.ytimg.com/vi/btgqblq80FU/maxresdefault.jpg' },
@@ -1267,9 +1525,14 @@
         slider.innerHTML = '';
         featuredMods.forEach(mod => {
             const modElement = document.createElement('div');
-            modElement.className = 'featured-mod';
-            modElement.onclick = () => { trackEvent('Featured Mod', 'Click', mod.name); showGamePopup(mod.id); };
-            modElement.innerHTML = '<img src="' + mod.image + '" alt="' + mod.name + '" loading="lazy"><h3>' + mod.name + '</h3>';
+            modElement.className = 'featured-mod' + (mod.extraClass ? ' ' + mod.extraClass : '');
+            modElement.onclick = () => {
+                trackEvent('Featured Mod', 'Click', mod.name);
+                if (mod.url) { window.open(mod.url, '_blank', 'noopener'); return; }
+                showGamePopup(mod.id);
+            };
+            const badge = mod.isNew ? '<div class="new-badge">NEW</div>' : '';
+            modElement.innerHTML = badge + '<img src="' + mod.image + '" alt="' + mod.name + '" loading="lazy"><h3>' + mod.name + '</h3>';
             slider.appendChild(modElement);
         });
     }
