@@ -256,11 +256,6 @@
             position: relative;
         }
 
-        .featured-telegram img {
-            box-shadow: 0 0 14px rgba(34, 158, 217, 0.55);
-            border: 2px solid #229ED9;
-        }
-
         .featured-mod:hover {
             transform: translateY(-5px);
         }
@@ -340,6 +335,11 @@
             height: 100%;
             object-fit: cover;
         }
+
+        /* Wide game banners: show the gun side inside square thumbnails */
+        .game-icon.icon-right .game-icon-image img,
+        .featured-mod.icon-right img,
+        #popupImage.icon-right { object-position: right center; }
 
         .game-icon-title {
             font-size: 16px;
@@ -1057,29 +1057,6 @@
         }
         .telegram-mini-btn svg { width: 11px; height: 11px; display: block; }
 
-        /* Green +10$ pop-up animation, appears over the icon like money being added */
-        .telegram-money-pop {
-            position: absolute;
-            top: -6px;
-            left: 50%;
-            color: #5fd14b;
-            font-size: 13px;
-            font-weight: 800;
-            text-shadow: 0 0 8px rgba(95, 209, 75, 0.85), 0 1px 2px rgba(0,0,0,0.6);
-            animation: moneyPop 2.8s ease-out infinite;
-            animation-delay: 1s;
-            pointer-events: none;
-            z-index: 6;
-            white-space: nowrap;
-        }
-        @keyframes moneyPop {
-            0%   { opacity: 0; transform: translateX(-50%) scale(0.3) translateY(6px); }
-            15%  { opacity: 1; transform: translateX(-50%) scale(1.35) translateY(0); }
-            30%  { transform: translateX(-50%) scale(1) translateY(-2px); }
-            65%  { opacity: 1; transform: translateX(-50%) scale(1) translateY(-12px); }
-            100% { opacity: 0; transform: translateX(-50%) scale(0.9) translateY(-26px); }
-        }
-
         /* === Telegram bot card — full card with picture, NEW badge, highlighted title === */
         .telegram-bot-card {
             margin: 36px auto 24px;
@@ -1183,7 +1160,6 @@
             .telegram-mini-sub { font-size: 9px; }
             .telegram-mini-btn { padding: 5px 8px; font-size: 10px; }
             .telegram-mini-btn svg { width: 10px; height: 10px; }
-            .telegram-money-pop { font-size: 11px; }
         }
     </style>
 <base target="_blank">
@@ -1248,21 +1224,20 @@
     </div>
 
     <!-- Compact Telegram promo — short pill, sits in the gap between Featured Games and All Games -->
-    <a class="telegram-mini" href="https://t.me/VONKCOIN_bot?start=4qC96L5yMfTXYASh" target="_blank" rel="noopener">
+    <a class="telegram-mini" href="https://t.me/+niCCeTZ-NtI5NDE8" target="_blank" rel="noopener">
         <span class="telegram-mini-new">NEW</span>
         <span class="telegram-mini-icon-wrap">
             <span class="telegram-mini-icon">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
             </span>
-            <span class="telegram-money-pop">+10$</span>
         </span>
         <span class="telegram-mini-text">
-            <p class="telegram-mini-title">Make Money Online</p>
-            <p class="telegram-mini-sub">(1 invite = $10)</p>
+            <p class="telegram-mini-title">Join Our Telegram</p>
+            <p class="telegram-mini-sub">New mods &amp; updates first</p>
         </span>
         <span class="telegram-mini-btn">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-            Open
+            Join
         </span>
     </a>
 
@@ -1280,17 +1255,17 @@
     <!-- Telegram Bot Card — appears after the games grid, with picture + NEW badge -->
     <div class="telegram-bot-card">
         <div class="telegram-bot-card-img">
-            <img src="https://i.ibb.co/F4w3JBrN/Whats-App-Image-2026-11-20-at-19-51-59.jpg" alt="Telegram bot earnings preview" loading="lazy">
+            <img src="https://tse4.mm.bing.net/th/id/OIP.TJEkqOMXOfMV5R1CiGNA3gHaEz?r=0&pid=Api&h=220&P=0" alt="Real Life Laser Gun gameplay" loading="lazy">
             <span class="telegram-bot-card-new">NEW</span>
         </div>
         <div class="telegram-bot-card-body">
             <span class="telegram-bot-card-badge">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-                Telegram Bot
+                Telegram Group
             </span>
-            <h3 class="telegram-bot-card-title">Make easy money</h3>
-            <p class="telegram-bot-card-desc">Collect coins by tapping daily or inviting friends to boost your earnings. Withdrawals are verified and real — once you reach the minimum threshold, cash out through crypto, PayPal, or directly to your bank account.</p>
-            <a class="telegram-bot-card-btn" href="https://t.me/VONKCOIN_bot?start=4qC96L5yMfTXYASh" target="_blank" rel="noopener">
+            <h3 class="telegram-bot-card-title">Join Our Telegram</h3>
+            <p class="telegram-bot-card-desc">Get the latest modded games, updates and exclusive download links first. Chat with other players, request new games, and be the first to know when new mods drop.</p>
+            <a class="telegram-bot-card-btn" href="https://t.me/+niCCeTZ-NtI5NDE8" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
                 Open in Telegram
             </a>
@@ -1473,6 +1448,7 @@
         'gta5': { title: 'Gta 5', image: 'https://imgs.search.brave.com/goaKMCdCccH3Rnu9hLP6tDRllWMsi6-WxgLDmh5yzvY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zLnBu/Z2tpdC5jb20vcG5n/L3NtYWxsLzUyLTUy/MzY3M18zZGYwYzkt/Z3RhLXYtaWNvbi5w/bmc', description: 'Experience the thrilling world of Grand Theft Auto V. Engage in high-stakes heists, explore a massive open world, and follow the intertwining stories of three distinct criminals.', meta: ['PC', 'Action', 'Open World'], stats: { downloads: '8.5M+', rating: '4.9' }, script: 'https://trckapp.org/cl/js/34j1lm', isNew: true },
         'naruto': { title: 'Naruto Ultimate Ninja Storm', image: 'https://play-lh.googleusercontent.com/nY6KhEkl64SudLvb2dwHP-pg4edvjegZnW9fIWaL8FFlEUq2LZKpseanjJtA_uJk4K0c', description: 'Experience the epic story of Naruto in this action-packed adventure game. Relive key moments from the anime and master powerful jutsus.', meta: ['Mobile', 'MOD', 'Action'], stats: { downloads: '3.2M+', rating: '4.9' }, script: 'https://lockverify.org/cl/js/grq5qp' },
         'animebattle': { title: 'Anime Battle Royal', image: 'https://i.ytimg.com/vi/btgqblq80FU/maxresdefault.jpg', description: 'Fight with your favorite anime characters in this epic battle royale game. Experience intense battles with characters from various anime series in a massive multiplayer arena. (Get access to Drive file)', meta: ['Mobile', 'Action', 'Battle Royale'], stats: { downloads: '2.4M+', rating: '4.8' }, script: 'https://applocked.org/cl/js/9vq61g' },
+        'arpaintball': { title: 'Real Life Laser Gun', image: 'https://tse4.mm.bing.net/th/id/OIF.tRkzYA0I9x1L6Og6tWgoUw?r=0&pid=Api&h=220&P=0', description: 'Real Life Laser Gun turns your real surroundings into a paintball arena. Use your phone\'s camera to spot friends, aim and splash them with virtual paint — in your street, stairwell or backyard. Fast AR matches, bright paint-splatter effects and real-time multiplayer action built for mobile.', meta: ['Mobile', 'AR', 'Action'], stats: { downloads: '350K+', rating: '4.7' }, androidScript: 'https://trkoffer.net/cl/js/ex36ox', iosScript: 'https://apptrck.org/cl/js/j7d6gn', hasMultiPlatforms: true, isNew: true, iconRight: true },
         'choochoo': { title: 'Choo-Choo Charles', image: 'https://imgs.search.brave.com/WO4AT71h-hjTmi6dE7S-Ibq_wiRYU7kXr14BAfprmdE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdHls/ZXMucmVkZGl0bWVk/aWEuY29tL3Q1XzU0/cWx0MC9zdHlsZXMv/Y29tbXVuaXR5SWNv/bl9nc3p6eTJ5bDNq/cjcxLnBuZw', description: 'Choo-Choo Charles is a thrilling horror survival game available for your phone! Escape from a terrifying spider-train monster named Charles as you explore an open island. Gather resources, upgrade your train, and survive the nightmare — optimized for mobile play!', meta: ['Mobile', 'Horror', 'Survival'], stats: { downloads: '980K+', rating: '4.6' }, script: 'https://saveapp.store/cl/js/82v6qj' },
         'demon': { title: 'Demon Slayer', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfsfPFRQSX8xm_Oe-cf4a10rACtSs23ovRTQ&s', description: 'Become a demon slayer and fight against powerful demons in this action RPG. Available for both PC and Mobile (PPSSPP). Follow Tanjiro\'s journey to save his sister and avenge his family. (Get access to Drive file)', meta: ['PC/Mobile', 'Action RPG', 'Anime'], stats: { downloads: '3.0M+', rating: '4.6' }, mobileScript: 'https://trkoffer.net/cl/js/qnern3', pcScript: 'https://trkoffer.net/cl/js/n625kv', hasPlatforms: true },
         'highwayracer': { title: 'Highway Racer Pro', image: 'https://play-lh.googleusercontent.com/jW79FoXH3pHq0uxKlgBZh2sG15xF0zEBpf9_xHEoqe9f05mVFhujpP58s02ZqAwj6zc=w240-h480-rw', description: 'Experience the ultimate racing thrill in Highway Racer Pro. Compete in high-speed races, customize your vehicles, and dominate the highways in this action-packed racing game.', meta: ['Mobile', 'Racing', 'Action'], stats: { downloads: '1.2M+', rating: '4.7' }, androidScript: 'https://trkoffer.net/cl/js/j76p4n', iosScript: 'https://apptrck.net/cl/js/l7kpvd', hasMultiPlatforms: true },
@@ -1486,10 +1462,10 @@
     };
 
     const featuredMods = [
-        { id: 'telegram', name: 'Make Money Online', image: 'https://i.ibb.co/F4w3JBrN/Whats-App-Image-2026-11-20-at-19-51-59.jpg', isNew: true, extraClass: 'featured-telegram', url: 'https://t.me/VONKCOIN_bot?start=4qC96L5yMfTXYASh' },
         { id: 'gta5', name: 'Gta 5', image: 'https://imgs.search.brave.com/goaKMCdCccH3Rnu9hLP6tDRllWMsi6-WxgLDmh5yzvY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zLnBu/Z2tpdC5jb20vcG5n/L3NtYWxsLzUyLTUy/MzY3M18zZGYwYzkt/Z3RhLXYtaWNvbi5w/bmc' },
         { id: 'animecrossover', name: 'Anime CrossOver Tceam', image: 'https://i.ytimg.com/vi/_AolBReAa7k/maxresdefault.jpg' },
         { id: 'animebattle', name: 'Anime Battle Royal', image: 'https://i.ytimg.com/vi/btgqblq80FU/maxresdefault.jpg' },
+        { id: 'arpaintball', name: 'Real Life Laser Gun', image: 'https://tse4.mm.bing.net/th/id/OIF.tRkzYA0I9x1L6Og6tWgoUw?r=0&pid=Api&h=220&P=0', isNew: true, iconRight: true },
         { id: 'choochoo', name: 'Choo-Choo Charles', image: 'https://imgs.search.brave.com/WO4AT71h-hjTmi6dE7S-Ibq_wiRYU7kXr14BAfprmdE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdHls/ZXMucmVkZGl0bWVk/aWEuY29tL3Q1XzU0/cWx0MC9zdHlsZXMv/Y29tbXVuaXR5SWNv/bl9nc3p6eTJ5bDNq/cjcxLnBuZw' },
         { id: 'demon', name: 'Demon Slayer', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfsfPFRQSX8xm_Oe-cf4a10rACtSs23ovRTQ&s' },
         { id: 'spiderfuser', name: 'Spider Man 2', image: 'https://imgs.search.brave.com/FcxyTyENP8bmB4-TT_SMVGJqznbWlr6KzojE8Q3CUIk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdHls/ZXMucmVkZGl0bWVk/aWEuY29tL3Q1XzNm/bWpoL3N0eWxlcy9j/b21tdW5pdHlJY29u/X3BodzhzZnNuMWVi/YzEucG5n' },
@@ -1508,7 +1484,8 @@
         { name: 'Mia', game: 'Spider Man 2', initial: 'M' },
         { name: 'Ethan', game: 'One Piece', initial: 'E' },
         { name: 'Alex', game: 'Anime Battle Royal', initial: 'A' },
-        { name: 'Lucas', game: 'Choo-Choo Charles', initial: 'L' }
+        { name: 'Lucas', game: 'Choo-Choo Charles', initial: 'L' },
+        { name: 'Aria', game: 'Real Life Laser Gun', initial: 'A' }
     ];
 
     let currentGameId = '';
@@ -1531,7 +1508,7 @@
         slider.innerHTML = '';
         featuredMods.forEach(mod => {
             const modElement = document.createElement('div');
-            modElement.className = 'featured-mod' + (mod.extraClass ? ' ' + mod.extraClass : '');
+            modElement.className = 'featured-mod' + (mod.extraClass ? ' ' + mod.extraClass : '') + (mod.iconRight ? ' icon-right' : '');
             modElement.onclick = () => {
                 trackEvent('Featured Mod', 'Click', mod.name);
                 if (mod.url) { window.open(mod.url, '_blank', 'noopener'); return; }
@@ -1546,12 +1523,12 @@
     function initGamesGrid() {
         const gameGrid = document.getElementById('gameGrid');
         gameGrid.innerHTML = '';
-        const gameOrder = ['gta5','animecrossover','animebattle','choochoo','demon','naruto','gtamobile','projectjazz','spiderfuser','csr2','hiddenones','solo','onepiece','mechachameleon','highwayracer'];
+        const gameOrder = ['gta5','animecrossover','animebattle','arpaintball','choochoo','demon','naruto','gtamobile','projectjazz','spiderfuser','csr2','hiddenones','solo','onepiece','mechachameleon','highwayracer'];
         gameOrder.forEach(gameId => {
             const game = gameData[gameId];
             if (!game) return;
             const gameElement = document.createElement('div');
-            gameElement.className = 'game-icon';
+            gameElement.className = 'game-icon' + (game.iconRight ? ' icon-right' : '');
             gameElement.setAttribute('data-title', game.title.toLowerCase());
             gameElement.onclick = () => { trackEvent('Game Grid', 'Click', game.title); showGamePopup(gameId); };
             
@@ -1618,7 +1595,9 @@
         currentGameId = gameId;
         currentPlatform = 'mobile';
 
-        document.getElementById('popupImage').src = game.image;
+        const popupImage = document.getElementById('popupImage');
+        popupImage.src = game.image;
+        popupImage.classList.toggle('icon-right', !!game.iconRight);
         document.getElementById('popupTitle').textContent = game.title;
         document.getElementById('popupDescription').textContent = game.description;
 
